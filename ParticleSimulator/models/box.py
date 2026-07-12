@@ -16,7 +16,7 @@ class box:
             x < self.left_edge
             or x > self.right_edge
             or y < self.bottom_edge
-            or y > self.upper_edge            
+            or y > self.upper_edge
         )
 
     def reflect(self, particle: Particle):
