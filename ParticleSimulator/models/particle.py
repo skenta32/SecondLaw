@@ -12,11 +12,13 @@ class Particle:
         self.velocity = velocity
         self.mass = mass
 
-    def calc_kinetic_energy(self):
-        return self.mass*self.velocity^2/2
+    def calc_kinetic_energy(self) -> float:
+        return 0.5 * self.mass * numpy.dot(self.velocity, self.velocity)
     
     def move(self,dt:float):
-        return self.position + self.velocity*dt
+        next_position = self.position + self.velocity*dt
+        self.position = next_position
+        return next_position
 
     def distance(self, target_particle:"Particle"):
         return numpy.linalg.norm(self.position - target_particle.position)

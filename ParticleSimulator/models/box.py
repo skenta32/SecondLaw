@@ -1,6 +1,6 @@
-from particle import Particle
+from models.particle import Particle
 
-class box:
+class Box:
     def __init__(self, length: float, height: float):
         self.length = length
         self.height = height
@@ -10,7 +10,7 @@ class box:
         self.bottom_edge = -height/2
     
     def is_outside(self, particle:Particle):
-        x, y = Particle.position
+        x, y = particle.position
 
         return(
             x < self.left_edge
