@@ -1,4 +1,5 @@
 import numpy
+import random
 
 class Particle:
     def __init__(
@@ -25,5 +26,31 @@ class Particle:
     
 
 class ParticleGroup:
-    def __init__(self, particle_list: list[Particle]):
+    def __init__(self, id:str):
+        self.id = id
+        self.particle_list = []
+
+    def set_by_list(self, particle_list: list):
         self.particle_list = particle_list
+
+    def add_particle(self, particle:Particle):
+        self.particle_list.append(particle)
+
+    def add_by_particle_list(self, add_particle_list: list):
+        for partcile in add_particle_list:
+            self.particle_list.append(partcile)
+
+    def set_random_particle(self, particle_count:int, box_size: tuple, mass: float):
+        for count in range(particle_count):
+            velocity = numpy.array([random.random(), random.random()])
+            self.particle_list.append(
+                Particle(
+                    id = f"partcile_{count}",
+                    position = numpy.array([
+                        random.uniform(0, box_size[0])-box_size[0]/2,
+                        random.uniform(0, box_size[1])-box_size[1]/2
+                    ]),
+                    velocity = velocity/numpy.linalg.norm(velocity),
+                    mass = mass
+                )
+            )
