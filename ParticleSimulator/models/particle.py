@@ -10,6 +10,7 @@ class Particle:
             mass: float,):
         self.id = id
         self.position = position
+        self.position_history = [self.position]
         self.velocity = velocity
         self.mass = mass
 
@@ -19,6 +20,7 @@ class Particle:
     def move(self,dt:float):
         next_position = self.position + self.velocity*dt
         self.position = next_position
+        self.position_history.append(self.position)
         return next_position
 
     def distance(self, target_particle:"Particle"):
